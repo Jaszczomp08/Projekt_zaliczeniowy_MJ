@@ -1,11 +1,18 @@
 ---
-title: "Home"
+title: "Strona domowa"
 site: workflowr::wflow_site
 output:
   workflowr::wflow_html:
     toc: false
-editor_options:
-  chunk_output_type: console
 ---
 
-Welcome to my research website.
+## Witaj na mojej stronie!
+
+Nazywam się **Mateusz Jastrzębski**.  
+Jestem studentem na kierunku **Informatyka i Inżynieria Danych**.
+
+To jest projekt zaliczeniowy stworzony przy użyciu pakietu **workflowr**.
+
+### Moja Uczelnia
+
+![Uniwersytet Przyrodniczy w Poznaniu](https://hologramykolekcjonerskie24.com/wp-content/uploads/2018/09/uniwersytet-przyrodniczy-poznan-upp-hologramy-kolekcjonerskie-els-e1536072315514.jpg)

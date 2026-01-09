@@ -1,0 +1,24 @@
+---
+title: "Moje CV"
+output:
+  workflowr::wflow_html:
+    toc: true
+---
+
+# Dane podstawowe
+* **Imię i nazwisko:** Mateusz Jastrzębski
+* **Email:** mateuszjb29@gmail.com
+* **Status:** Student
+
+# Wykształcenie
+* **2023 - obecnie:** Uniwersytet Przyrodniczy w Poznaniu, kierunek Informatyka i Inżynieria Danych
+* **2019 - 2023:** Zespół Szkół w Chocianowie
+
+# Umiejętności
+* **Języki:** Polski (ojczysty), Angielski (C1), Hiszpański (A1), Podstawy Języka Migowego
+* **Programowanie:** Podstawy R, HTML, C++, C#, Python, PHP
+* **Inne:** Pakiet Office, Praca w zespole
+
+# Doświadczenie / Projekty
+* **Projekt zaliczeniowy z R:** Budowa strony internetowej w oparciu o workflowr.
+

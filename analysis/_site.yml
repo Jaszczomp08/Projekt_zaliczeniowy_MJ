@@ -1,14 +1,16 @@
 name: "projekt_zaliczenie"
 output_dir: ../docs
 navbar:
-  title: "projekt_zaliczenie"
+  title: "Projekt zaliczeniowy"
   left:
-  - text: Home
-    href: index.html
-  - text: About
-    href: about.html
-  - text: License
-    href: license.html
+    - text: Home
+      href: index.html
+    - text: CV
+      href: cv.html
+    - text: Analiza
+      href: analiza.html
+    - text: Prezentacja
+      href: presentation.html
 output:
   workflowr::wflow_html:
     toc: yes

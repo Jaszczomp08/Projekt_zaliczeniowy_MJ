@@ -1,0 +1,110 @@
+---
+title: "Analiza danych"
+output:
+  workflowr::wflow_html:
+    toc: true
+    code_folding: show
+---
+
+## 1. Opis zbioru danych
+
+W tym projekcie analizuję zbiór danych **`mtcars`**, który jest wbudowany w środowisko R.
+Zbiór ten pochodzi z magazynu *Motor Trend* z 1974 roku.
+
+**Co przedstawiają dane?**
+Dane zawierają informacje o zużyciu paliwa oraz 10 cechach technicznych dla 32 modeli samochodów.
+Kluczowe zmienne to:
+* `mpg` - spalanie (mile na galon),
+* `cyl` - liczba cylindrów,
+* `hp` - moc silnika (konie mechaniczne),
+* `wt` - waga samochodu.
+
+## 2. Wczytanie pakietów
+
+Na początku ładuję pakiet `tidyverse`, który zawiera narzędzia do analizy (`dplyr`) i wykresów (`ggplot2`).
+
+```{r biblioteki, message=FALSE, warning=FALSE}
+library(tidyverse)
+```
+
+## 3. Przekształcenia danych (dplyr)
+
+Poniżej wykorzystuję wymagane funkcje: `mutate`, `filter`, `group_by` oraz `summarise`.
+
+1. **Mutate**: Tworzę nową kolumnę z opisem skrzyni biegów (zamiast 0 i 1 wpisuję słowa).
+2. **Filter**: Wybieram do analizy tylko samochody o wadze powyżej 2000 lbs (czyli `wt > 2`).
+3. **Group_by i Summarise**: Grupuję auta wg liczby cylindrów i liczę średnie spalanie.
+
+```{r obliczenia}
+# Tworzenie nowej tabeli z przekształconymi danymi
+analiza_aut <- mtcars %>%
+  # Dodanie czytelnej nazwy skrzyni biegów (0 = auto, 1 = manual)
+  mutate(skrzynia = ifelse(am == 0, "Automatyczna", "Manualna")) %>%
+  # Filtrowanie: bierzemy tylko auta cięższe niż 2000 lbs (wt > 2)
+  filter(wt > 2) %>%
+  # Grupowanie według liczby cylindrów
+  group_by(cyl) %>%
+  # Obliczenie średniej mocy i średniego spalania dla grup
+  summarise(
+    srednia_moc = mean(hp),
+    srednie_spalanie = mean(mpg),
+    liczba_aut = n()
+  )
+
+# Wyświetlenie tabeli wynikowej
+print(analiza_aut)
+```
+
+## 4. Wizualizacje (ggplot2)
+
+Poniżej przedstawiam trzy wykresy obrazujące zależności w danych.
+
+### Wykres 1: Słupkowy (Średnia moc silnika)
+
+Sprawdzamy, jak liczba cylindrów wpływa na moc silnika.
+
+```{r wykres_slupkowy}
+ggplot(analiza_aut, aes(x = factor(cyl), y = srednia_moc)) +
+  geom_col(fill = "steelblue") +
+  labs(title = "Średnia moc silnika w zależności od liczby cylindrów",
+       x = "Liczba cylindrów",
+       y = "Średnia moc (KM)") +
+  theme_minimal()
+```
+
+**Komentarz:** Wykres jasno pokazuje, że samochody z 8 cylindrami mają średnio najwyższą moc silnika (powyżej 200 KM), podczas gdy auta 4-cylindrowe są najsłabsze.
+
+---
+
+### Wykres 2: Histogram (Rozkład spalania)
+
+Sprawdzamy, jakie wartości spalania (`mpg`) występują najczęściej w całym zbiorze.
+
+```{r wykres_histogram}
+ggplot(mtcars, aes(x = mpg)) +
+  geom_histogram(binwidth = 2, fill = "darkgreen", color = "white") +
+  labs(title = "Rozkład spalania (Mile na galon)",
+       x = "Spalanie (mpg)",
+       y = "Liczba samochodów") +
+  theme_minimal()
+```
+
+**Komentarz:** Najwięcej samochodów w tym zestawie ma spalanie w granicach 15-20 mil na galon. Auta bardzo oszczędne (powyżej 30 mpg) są rzadkością.
+
+---
+
+### Wykres 3: Boxplot (Waga a cylindry)
+
+Analizujemy rozkład wagi samochodów w podziale na liczbę cylindrów.
+
+```{r wykres_boxplot}
+ggplot(mtcars, aes(x = factor(cyl), y = wt, fill = factor(cyl))) +
+  geom_boxplot() +
+  labs(title = "Rozkład wagi samochodów wg liczby cylindrów",
+       x = "Liczba cylindrów",
+       y = "Waga (1000 lbs)",
+       fill = "Cylindry") +
+  theme_minimal()
+```
+
+**Komentarz:** Samochody 8-cylindrowe są zdecydowanie najcięższe. Mediana wagi rośnie wraz z liczbą cylindrów.
