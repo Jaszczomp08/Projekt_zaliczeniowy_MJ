@@ -35,3 +35,4 @@ output:
 * **Programowanie:** C++, C#, HTML, PHP, SQL, Python, podstawy R.
 * **Oprogramowanie inżynierskie:** AutoCAD, Inventor (biegła obsługa).
 * **Inne:** Biegła obsługa pakietu Microsoft Office (Word, Excel, PowerPoint), praca w zespole.
+ 

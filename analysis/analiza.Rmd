@@ -117,3 +117,4 @@ msleep %>%
 
 1.  **Dieta ma znaczenie:** Owadożercy (`insecti`) śpią średnio najdłużej, podczas gdy roślinożercy (`herbi`) najkrócej. Może to wynikać z konieczności dłuższego żerowania przez roślinożerców w celu dostarczenia odpowiedniej ilości energii.
 2.  **Rozmiar a sen:** Istnieje widoczna ujemna korelacja – większe ssaki (np. słonie, konie) śpią znacznie krócej niż małe ssaki (np. gryzonie).
+ 
