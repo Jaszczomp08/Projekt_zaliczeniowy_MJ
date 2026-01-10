@@ -11,7 +11,7 @@ output:
 
 ## 1. Opis zbioru danych
 
-W tej sekcji analizuję zbiór danych `msleep` (Mammals Sleep), który jest dostępny w pakiecie `ggplot2`. Jest to zaktualizowana wersja zbioru danych z pracy V. M. Savage'a i G. B. Westa (2007).
+Analiza zbióru danych `msleep` (Mammals Sleep), który jest dostępny w pakiecie `ggplot2`. Jest to zaktualizowana wersja zbioru danych z pracy V. M. Savage'a i G. B. Westa (2007).
 
 Zbiór zawiera **83 obserwacje** i **11 zmiennych** opisujących sen i cechy fizyczne różnych gatunków ssaków. Najważniejsze zmienne to:
 
@@ -41,19 +41,19 @@ library(ggplot2)
 
 # Przekształcenia danych
 analiza_snu <- msleep %>%
-  # 1. Pozbywamy się wierszy, gdzie nie określono diety (vore)
+  # 1. Pozbywanie się wierszy, gdzie nie określono diety (vore)
   filter(!is.na(vore)) %>%
-  # 2. Tworzymy nową kolumnę: stosunek masy mózgu do masy ciała
+  # 2. Tworzenie nowej kolumny: stosunek masy mózgu do masy ciała
   mutate(brain_body_ratio = brainwt / bodywt) %>%
-  # 3. Grupujemy po rodzaju diety
+  # 3. Grupowanie po rodzaju diety
   group_by(vore) %>%
-  # 4. Wyliczamy statystyki: średni sen, maksymalna waga i liczebność grupy
+  # 4. Wyliczanie statystyki: średni sen, maksymalna waga i liczebność grupy
   summarise(
     sredni_sen = mean(sleep_total, na.rm = TRUE),
     srednia_waga = mean(bodywt, na.rm = TRUE),
     liczba_gatunkow = n()
   ) %>%
-  # Sortujemy wyniki malejąco wg czasu snu (dla czytelności tabeli)
+  # Sortowanie wyników malejąco wg czasu snu (dla czytelności tabeli)
   arrange(desc(sredni_sen))
 
 # Wyświetlenie tabeli wyników
@@ -74,9 +74,11 @@ ggplot(analiza_snu, aes(x = reorder(vore, sredni_sen), y = sredni_sen, fill = vo
        x = "Rodzaj diety",
        y = "Średnia liczba godzin snu") +
   theme_minimal() +
-  theme(legend.position = "none") + # Ukrycie legendy (kolory są oczywiste)
-  coord_flip() # Obrócenie wykresu dla lepszej czytelności etykiet
+  theme(legend.position = "none") + 
+  coord_flip()
 ```
+
+> Analiza potwierdza, że dieta wyraźnie wpływa na długość snu. Liderami są owadożercy (insecti), którzy śpią średnio prawie 15 godzin na dobę, podczas gdy na drugim biegunie znajdują się roślinożercy (herbi) z wynikiem poniżej 10 godzin, co wynika z konieczności ciągłego żerowania.
 
 ### Wykres 2: Wykres punktowy z linią trendu
 
@@ -84,9 +86,9 @@ Analizujemy zależność między wagą ciała a długością snu. Czy wielkie zw
 
 ```{r wykres_liniowy_trend, message=FALSE, warning=FALSE}
 ggplot(msleep, aes(x = bodywt, y = sleep_total)) +
-  geom_point(aes(color = vore), size = 3, alpha = 0.7) + # Punkty reprezentujące zwierzęta
-  geom_smooth(method = "lm", se = FALSE, color = "darkred") + # Linia trendu (regresja liniowa)
-  scale_x_log10() + # Skala logarytmiczna dla wagi
+  geom_point(aes(color = vore), size = 3, alpha = 0.7) + 
+  geom_smooth(method = "lm", se = FALSE, color = "darkred") +
+  scale_x_log10() +
   labs(title = "Zależność między wagą ciała a snem",
        subtitle = "Im cięższe zwierzę, tym zazwyczaj krócej śpi",
        x = "Waga ciała w kg (skala logarytmiczna)",
@@ -95,17 +97,19 @@ ggplot(msleep, aes(x = bodywt, y = sleep_total)) +
   theme_light()
 ```
 
+> Wykres ukazuje silną korelację ujemną – im większa masa ciała zwierzęcia, tym mniej snu potrzebuje. Podczas gdy małe ssaki potrafią przesypiać większość dnia, największe gatunki wymagają zaledwie kilku godzin regeneracji, co wiąże się z ich metabolizmem.
+
 ### Wykres 3: Wykres pudełkowy
 
 Pokazuje rozkład czasu snu w poszczególnych grupach. Pozwala zobaczyć medianę oraz wartości odstające.
 
 ```{r wykres_pudelkowy, message=FALSE, warning=FALSE}
-# Używamy oryginalnego zbioru msleep, ale filtrujemy braki w diecie
+
 msleep %>%
   filter(!is.na(vore)) %>%
   ggplot(aes(x = vore, y = sleep_total, fill = vore)) +
   geom_boxplot(alpha = 0.6) +
-  geom_jitter(width = 0.2, alpha = 0.4) + # Dodajemy punkty, by widzieć poszczególne obserwacje
+  geom_jitter(width = 0.2, alpha = 0.4) + 
   labs(title = "Rozkład czasu snu w grupach żywieniowych",
        x = "Dieta",
        y = "Czas snu (h)") +
@@ -113,8 +117,9 @@ msleep %>%
   theme(legend.position = "none")
 ```
 
+> Wykres pudełkowy ujawnia istotne różnice w stabilności wyników. Grupa wszystkożerców (omni) jest najbardziej przewidywalna i skupiona wokół 10 godzin snu, natomiast u owadożerców (insecti) występuje największy rozrzut danych, mimo najwyższej średniej.
+
 ## Wnioski z analizy
 
 1.  **Dieta ma znaczenie:** Owadożercy (`insecti`) śpią średnio najdłużej, podczas gdy roślinożercy (`herbi`) najkrócej. Może to wynikać z konieczności dłuższego żerowania przez roślinożerców w celu dostarczenia odpowiedniej ilości energii.
 2.  **Rozmiar a sen:** Istnieje widoczna ujemna korelacja – większe ssaki (np. słonie, konie) śpią znacznie krócej niż małe ssaki (np. gryzonie).
- 

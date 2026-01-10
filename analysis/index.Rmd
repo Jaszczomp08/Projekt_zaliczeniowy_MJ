@@ -22,11 +22,11 @@ Niniejsza strona jest projektem zaliczeniowym i służy jako portfolio moich umi
 
 Całość została zrealizowana w środowisku **RStudio** przy użyciu pakietu [**workflowr**](https://github.com/workflowr/workflowr), co zapewnia:
 
-1\. Reprodukowalność kodu.
+1. Reprodukowalność kodu.
 
-2\. Wersjonowanie przy użyciu Git.
+2. Wersjonowanie przy użyciu Git.
 
-3\. Przejrzystą strukturę projektu.
+3. Przejrzystą strukturę projektu.
 
 ------------------------------------------------------------------------
 
@@ -43,4 +43,3 @@ Cięsze się, że mogę rozwijać swoje umiejętności na **Uniwersytecie Przyro
 </center>
 
 ------------------------------------------------------------------------
- 
