@@ -3,22 +3,35 @@ title: "Moje CV"
 output:
   workflowr::wflow_html:
     toc: true
+    theme: sandstone
 ---
 
 # Dane podstawowe
+
 * **Imię i nazwisko:** Mateusz Jastrzębski
+* **Telefon:** +48 696 907 577
 * **Email:** mateuszjb29@gmail.com
-* **Status:** Student
+* **Status:** Student Informatyki i Inżynierii Danych (UP Poznań)
+* **Dodatkowe uprawnienia:** Prawo jazdy kat. B, aktualna książeczka sanepidowska
 
 # Wykształcenie
-* **2023 - obecnie:** Uniwersytet Przyrodniczy w Poznaniu, kierunek Informatyka i Inżynieria Danych
-* **2019 - 2023:** Zespół Szkół w Chocianowie
+
+* **2023 - obecnie:** Uniwersytet Przyrodniczy w Poznaniu, kierunek: Informatyka i Inżynieria Danych.
+* **2019 - 2023:** Technikum Mechatroniczne w Chocianowie.
+  * Uzyskany tytuł: Technik Mechatronik.
+  * Kwalifikacje: ELM.03, ELM.06, uprawnienia elektryczne do 1kV.
+
+# Doświadczenie zawodowe
+
+* **Staż zawodowy:** Volkswagen Motor Polska – stanowisko: Utrzymanie Ruchu.
+* **Praktyka zagraniczna:** Randal Systems E.C.I S.L (Malaga, Hiszpania) – projekty CAD, montaż systemów i maszyn.
+* **Praktyka zawodowa:** SITECH Poland – stanowisko: Utrzymanie Ruchu.
+* **Praca dorywcza:** Kuchnia Naramowicka (Poznań) – dostawca usług gastronomicznych i pomoc kuchenna.
+* **Inne:** Udzielanie korepetycji z matematyki i języka angielskiego.
 
 # Umiejętności
-* **Języki:** Polski (ojczysty), Angielski (C1), Hiszpański (A1), Podstawy Języka Migowego
-* **Programowanie:** Podstawy R, HTML, C++, C#, Python, PHP
-* **Inne:** Pakiet Office, Praca w zespole
 
-# Doświadczenie / Projekty
-* **Projekt zaliczeniowy z R:** Budowa strony internetowej w oparciu o workflowr.
-
+* **Języki obce:** Angielski (B2/C1), Hiszpański (A1), Niemiecki (A1).
+* **Programowanie:** C++, C#, HTML, PHP, SQL, Python, podstawy R.
+* **Oprogramowanie inżynierskie:** AutoCAD, Inventor (biegła obsługa).
+* **Inne:** Biegła obsługa pakietu Microsoft Office (Word, Excel, PowerPoint), praca w zespole.

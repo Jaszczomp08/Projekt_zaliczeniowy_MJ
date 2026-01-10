@@ -4,107 +4,116 @@ output:
   workflowr::wflow_html:
     toc: true
     code_folding: show
+    theme: sandstone
 ---
+
+# Analiza danych (msleep)
 
 ## 1. Opis zbioru danych
 
-W tym projekcie analizuję zbiór danych **`mtcars`**, który jest wbudowany w środowisko R.
-Zbiór ten pochodzi z magazynu *Motor Trend* z 1974 roku.
+W tej sekcji analizuję zbiór danych `msleep` (Mammals Sleep), który jest dostępny w pakiecie `ggplot2`. Jest to zaktualizowana wersja zbioru danych z pracy V. M. Savage'a i G. B. Westa (2007).
 
-**Co przedstawiają dane?**
-Dane zawierają informacje o zużyciu paliwa oraz 10 cechach technicznych dla 32 modeli samochodów.
-Kluczowe zmienne to:
-* `mpg` - spalanie (mile na galon),
-* `cyl` - liczba cylindrów,
-* `hp` - moc silnika (konie mechaniczne),
-* `wt` - waga samochodu.
+Zbiór zawiera **83 obserwacje** i **11 zmiennych** opisujących sen i cechy fizyczne różnych gatunków ssaków. Najważniejsze zmienne to:
 
-## 2. Wczytanie pakietów
+-   `name`: nazwa zwyczajowa zwierzęcia.
 
-Na początku ładuję pakiet `tidyverse`, który zawiera narzędzia do analizy (`dplyr`) i wykresów (`ggplot2`).
+-   `vore`: rodzaj diety (mięsożerca, roślinożerca, wszystkożerca, owadożerca).
 
-```{r biblioteki, message=FALSE, warning=FALSE}
+-   `sleep_total`: całkowita ilość snu w godzinach (na dobę).
+
+-   `bodywt`: masa ciała (w kg).
+
+-   `brainwt`: masa mózgu (w kg).
+
+## 2. Przekształcenia danych (dplyr)
+
+Poniżej przygotowuję dane do analizy. Wykonuję następujące kroki:
+
+1\. **Filtracja (`filter`)**: Usuwam rekordy, gdzie brak jest informacji o diecie (`NA`).
+
+2\. **Tworzenie zmiennych (`mutate`)**: Dodaję kolumnę ze stosunkiem masy mózgu do ciała.
+
+3\. **Grupowanie i podsumowanie (`group_by`, `summarise`)**: Obliczam średni czas snu dla każdej grupy żywieniowej.
+
+```{r przygotowanie_danych, message=FALSE, warning=FALSE}
 library(tidyverse)
-```
+library(ggplot2)
 
-## 3. Przekształcenia danych (dplyr)
-
-Poniżej wykorzystuję wymagane funkcje: `mutate`, `filter`, `group_by` oraz `summarise`.
-
-1. **Mutate**: Tworzę nową kolumnę z opisem skrzyni biegów (zamiast 0 i 1 wpisuję słowa).
-2. **Filter**: Wybieram do analizy tylko samochody o wadze powyżej 2000 lbs (czyli `wt > 2`).
-3. **Group_by i Summarise**: Grupuję auta wg liczby cylindrów i liczę średnie spalanie.
-
-```{r obliczenia}
-# Tworzenie nowej tabeli z przekształconymi danymi
-analiza_aut <- mtcars %>%
-  # Dodanie czytelnej nazwy skrzyni biegów (0 = auto, 1 = manual)
-  mutate(skrzynia = ifelse(am == 0, "Automatyczna", "Manualna")) %>%
-  # Filtrowanie: bierzemy tylko auta cięższe niż 2000 lbs (wt > 2)
-  filter(wt > 2) %>%
-  # Grupowanie według liczby cylindrów
-  group_by(cyl) %>%
-  # Obliczenie średniej mocy i średniego spalania dla grup
+# Przekształcenia danych
+analiza_snu <- msleep %>%
+  # 1. Pozbywamy się wierszy, gdzie nie określono diety (vore)
+  filter(!is.na(vore)) %>%
+  # 2. Tworzymy nową kolumnę: stosunek masy mózgu do masy ciała
+  mutate(brain_body_ratio = brainwt / bodywt) %>%
+  # 3. Grupujemy po rodzaju diety
+  group_by(vore) %>%
+  # 4. Wyliczamy statystyki: średni sen, maksymalna waga i liczebność grupy
   summarise(
-    srednia_moc = mean(hp),
-    srednie_spalanie = mean(mpg),
-    liczba_aut = n()
-  )
+    sredni_sen = mean(sleep_total, na.rm = TRUE),
+    srednia_waga = mean(bodywt, na.rm = TRUE),
+    liczba_gatunkow = n()
+  ) %>%
+  # Sortujemy wyniki malejąco wg czasu snu (dla czytelności tabeli)
+  arrange(desc(sredni_sen))
 
-# Wyświetlenie tabeli wynikowej
-print(analiza_aut)
+# Wyświetlenie tabeli wyników
+knitr::kable(analiza_snu, caption = "Średni czas snu w zależności od diety")
 ```
 
-## 4. Wizualizacje (ggplot2)
+## 3. Wizualizacje (ggplot2)
 
-Poniżej przedstawiam trzy wykresy obrazujące zależności w danych.
+### Wykres 1: Wykres słupkowy
 
-### Wykres 1: Słupkowy (Średnia moc silnika)
+Sprawdzamy, która grupa zwierząt (wg diety) śpi średnio najdłużej.
 
-Sprawdzamy, jak liczba cylindrów wpływa na moc silnika.
-
-```{r wykres_slupkowy}
-ggplot(analiza_aut, aes(x = factor(cyl), y = srednia_moc)) +
-  geom_col(fill = "steelblue") +
-  labs(title = "Średnia moc silnika w zależności od liczby cylindrów",
-       x = "Liczba cylindrów",
-       y = "Średnia moc (KM)") +
-  theme_minimal()
+```{r wykres_slupkowy, message=FALSE, warning=FALSE}
+ggplot(analiza_snu, aes(x = reorder(vore, sredni_sen), y = sredni_sen, fill = vore)) +
+  geom_col() +
+  labs(title = "Średnia długość snu ssaków wg diety",
+       subtitle = "Owadożercy śpią najdłużej, roślinożercy najkrócej",
+       x = "Rodzaj diety",
+       y = "Średnia liczba godzin snu") +
+  theme_minimal() +
+  theme(legend.position = "none") + # Ukrycie legendy (kolory są oczywiste)
+  coord_flip() # Obrócenie wykresu dla lepszej czytelności etykiet
 ```
 
-**Komentarz:** Wykres jasno pokazuje, że samochody z 8 cylindrami mają średnio najwyższą moc silnika (powyżej 200 KM), podczas gdy auta 4-cylindrowe są najsłabsze.
+### Wykres 2: Wykres punktowy z linią trendu
 
----
+Analizujemy zależność między wagą ciała a długością snu. Czy wielkie zwierzęta śpią krócej? *Używamy skali logarytmicznej na osi X, ponieważ różnice w wadze (mysz vs słoń) są ogromne.*
 
-### Wykres 2: Histogram (Rozkład spalania)
-
-Sprawdzamy, jakie wartości spalania (`mpg`) występują najczęściej w całym zbiorze.
-
-```{r wykres_histogram}
-ggplot(mtcars, aes(x = mpg)) +
-  geom_histogram(binwidth = 2, fill = "darkgreen", color = "white") +
-  labs(title = "Rozkład spalania (Mile na galon)",
-       x = "Spalanie (mpg)",
-       y = "Liczba samochodów") +
-  theme_minimal()
+```{r wykres_liniowy_trend, message=FALSE, warning=FALSE}
+ggplot(msleep, aes(x = bodywt, y = sleep_total)) +
+  geom_point(aes(color = vore), size = 3, alpha = 0.7) + # Punkty reprezentujące zwierzęta
+  geom_smooth(method = "lm", se = FALSE, color = "darkred") + # Linia trendu (regresja liniowa)
+  scale_x_log10() + # Skala logarytmiczna dla wagi
+  labs(title = "Zależność między wagą ciała a snem",
+       subtitle = "Im cięższe zwierzę, tym zazwyczaj krócej śpi",
+       x = "Waga ciała w kg (skala logarytmiczna)",
+       y = "Całkowity sen (godziny)",
+       color = "Dieta") +
+  theme_light()
 ```
 
-**Komentarz:** Najwięcej samochodów w tym zestawie ma spalanie w granicach 15-20 mil na galon. Auta bardzo oszczędne (powyżej 30 mpg) są rzadkością.
+### Wykres 3: Wykres pudełkowy
 
----
+Pokazuje rozkład czasu snu w poszczególnych grupach. Pozwala zobaczyć medianę oraz wartości odstające.
 
-### Wykres 3: Boxplot (Waga a cylindry)
-
-Analizujemy rozkład wagi samochodów w podziale na liczbę cylindrów.
-
-```{r wykres_boxplot}
-ggplot(mtcars, aes(x = factor(cyl), y = wt, fill = factor(cyl))) +
-  geom_boxplot() +
-  labs(title = "Rozkład wagi samochodów wg liczby cylindrów",
-       x = "Liczba cylindrów",
-       y = "Waga (1000 lbs)",
-       fill = "Cylindry") +
-  theme_minimal()
+```{r wykres_pudelkowy, message=FALSE, warning=FALSE}
+# Używamy oryginalnego zbioru msleep, ale filtrujemy braki w diecie
+msleep %>%
+  filter(!is.na(vore)) %>%
+  ggplot(aes(x = vore, y = sleep_total, fill = vore)) +
+  geom_boxplot(alpha = 0.6) +
+  geom_jitter(width = 0.2, alpha = 0.4) + # Dodajemy punkty, by widzieć poszczególne obserwacje
+  labs(title = "Rozkład czasu snu w grupach żywieniowych",
+       x = "Dieta",
+       y = "Czas snu (h)") +
+  theme_bw() +
+  theme(legend.position = "none")
 ```
 
-**Komentarz:** Samochody 8-cylindrowe są zdecydowanie najcięższe. Mediana wagi rośnie wraz z liczbą cylindrów.
+## Wnioski z analizy
+
+1.  **Dieta ma znaczenie:** Owadożercy (`insecti`) śpią średnio najdłużej, podczas gdy roślinożercy (`herbi`) najkrócej. Może to wynikać z konieczności dłuższego żerowania przez roślinożerców w celu dostarczenia odpowiedniej ilości energii.
+2.  **Rozmiar a sen:** Istnieje widoczna ujemna korelacja – większe ssaki (np. słonie, konie) śpią znacznie krócej niż małe ssaki (np. gryzonie).

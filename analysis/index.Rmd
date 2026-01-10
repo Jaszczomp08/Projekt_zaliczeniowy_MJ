@@ -4,15 +4,42 @@ site: workflowr::wflow_site
 output:
   workflowr::wflow_html:
     toc: false
+    theme: sandstone
 ---
 
 ## Witaj na mojej stronie!
 
-Nazywam się **Mateusz Jastrzębski**.  
-Jestem studentem na kierunku **Informatyka i Inżynieria Danych**.
+Cześć! Nazywam się **Mateusz Jastrzębski**.\
+Jestem studentem na kierunku **Informatyka i Inżynieria Danych** na Uniwersytecie Przyrodniczym w Poznaniu.
 
-To jest projekt zaliczeniowy stworzony przy użyciu pakietu **workflowr**.
+Interesuję się informatyką, a w wolnym czasie poświęcam się swoim pasjom: grom RPG (D&D), gotowaniu oraz nowinkom technologicznym.
+
+------------------------------------------------------------------------
+
+### O tym projekcie
+
+Niniejsza strona jest projektem zaliczeniowym i służy jako portfolio moich umiejętności w zakresie przetwarzania danych i raportowania.
+
+Całość została zrealizowana w środowisku **RStudio** przy użyciu pakietu [**workflowr**](https://github.com/workflowr/workflowr), co zapewnia:
+
+1\. Reprodukowalność kodu.
+
+2\. Wersjonowanie przy użyciu Git.
+
+3\. Przejrzystą strukturę projektu.
+
+------------------------------------------------------------------------
 
 ### Moja Uczelnia
 
-![Uniwersytet Przyrodniczy w Poznaniu](https://hologramykolekcjonerskie24.com/wp-content/uploads/2018/09/uniwersytet-przyrodniczy-poznan-upp-hologramy-kolekcjonerskie-els-e1536072315514.jpg)
+Cięsze się, że mogę rozwijać swoje umiejętności na **Uniwersytecie Przyrodniczy w Poznaniu**
+
+<br>
+
+<center>
+
+![Budynek Colegium Maximum - UPP](https://hologramykolekcjonerskie24.com/wp-content/uploads/2018/09/uniwersytet-przyrodniczy-poznan-upp-hologramy-kolekcjonerskie-els-e1536072315514.jpg){width="80%"}
+
+</center>
+
+------------------------------------------------------------------------
