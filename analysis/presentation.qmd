@@ -1,0 +1,205 @@
+---
+title: "Pasje i Zainteresowania"
+author: "Mateusz Jastrzębski"
+format:
+  revealjs:
+    theme: beige
+    transition: fade
+    slide-number: true
+    embed-resources: true
+editor: visual
+---
+
+## O mnie
+
+W tej prezentacji chciałbym przedstawić trzy główne filary moich zainteresowań:
+
+1.  **Dungeons & Dragons (D&D)** – kreatywność i opowieści.
+2.  **Gotowanie** – eksperymenty ze smakiem.
+3.  **Informatyka** – logika i rozwiązywanie problemów.
+
+------------------------------------------------------------------------
+
+## Pasja 1: Dungeons & Dragons
+
+<div style="font-size: 60%;">
+D&D to dla mnie nie tylko gra, ale przede wszystkim sposób na wspólne tworzenie historii.
+
+- Wcielanie się w rolę (Roleplay).
+- Strategiczne myślenie.
+- Interakcja z innymi graczami.
+- **Element losowości (kości).**
+</div>
+
+:::: {.columns}
+
+::: {.column width="40%"}
+![](https://fantasyobchod.gumlet.io/dd5-logo-sq3_png.jpg?mode=fill&fill=solid&fill-color=ffffff&w=1000){height="350px" fig-align="center"}
+:::
+
+::: {.column width="60%"}
+![](https://www.wargamer.com/wp-content/sites/wargamer/2023/10/dnd-classes-party.jpg){height="350px" fig-align="center"}
+:::
+
+::::
+
+------------------------------------------------------------------------
+
+## D&D w liczbach
+
+Jako gracz często analizuję rzuty kością. Poniżej wykres symulacja 1000 rzutów kością dwudziestościenną (k20).
+
+<center>
+```{r}
+#| echo: false
+#| warning: false
+
+# Ładowanie bibliotek
+library(ggplot2)
+
+# Ustawienie ziarna losowości dla powtarzalności wyników
+set.seed(42)
+
+# Symulacja 1000 rzutów kością k20
+rzuty <- data.frame(wynik = sample(1:20, 1000, replace = TRUE))
+
+# Wykres histogramu rzutów
+ggplot(rzuty, aes(x = wynik)) +
+  geom_bar(fill = "#0A2463", color = "black") +
+  labs(title = "Rozkład 1000 rzutów k20",
+       x = "Wynik na kości",
+       y = "Liczba wystąpień") +
+  theme_minimal() +
+  scale_x_continuous(breaks = 1:20) # Pokazanie każdej liczby na osi X
+```
+<center>
+
+------------------------------------------------------------------------
+
+## Pasja 2: Gotowanie
+
+Gotowanie to dla mnie chemia w praktyce i sztuka relaksu. Uwielbiam łączyć tradycyjne przepisy z nowoczesnymi technikami oraz nutką improwizacji.
+
+<br>
+
+
+> "Gotowanie to sztuka, ale pieczenie to nauka."
+
+
+<br>
+
+
+Moje ulubione kuchnie:
+<div style="font-size: 60%;">
+-   Hiszpańska
+-   Azjatycka
+-   Polska
+</div>
+------------------------------------------------------------------------
+
+## Analiza smaku: Ostrość potraw
+
+<div style="font-size: 80%;">
+W kuchni ważny jest balans. Poniżej subiektywny wykres mojej tolerancji ostrości w skali Scoville'a (SHU) dla różnych papryczek, których używam.
+</div>
+
+
+<center>
+```{r}
+#| echo: false
+#| warning: false
+
+library(ggplot2)
+library(scales)
+
+# Tworzenie danych o papryczkach
+dane_kuchnia <- data.frame(
+  Papryczka = c("Jalapeno", "Tabasco", "Cayenne", "Habanero"),
+  Ostrosc_SHU = c(5000, 30000, 50000, 300000)
+)
+
+# Wykres słupkowy
+ggplot(dane_kuchnia, aes(x = reorder(Papryczka, Ostrosc_SHU), y = Ostrosc_SHU)) +
+  geom_col(fill = "#FA1818") +
+  
+  # (big.mark=" " dodaje spacje jako separator tysięcy)
+  geom_text(aes(label = comma(Ostrosc_SHU, big.mark = " ")), 
+            vjust = -0.5, fontface = "bold") + 
+  
+  # Formatowanie osi Y (usuwa notację naukową i dodaje oddech u góry wykresu)
+  scale_y_continuous(labels = comma_format(big.mark = " "), 
+                     expand = expansion(mult = c(0, 0.15))) +
+  
+  labs(title = "Skala ostrości używanych papryczek",
+       x = "Rodzaj papryczki",
+       y = "Ostrość (SHU)") +
+  theme_minimal()
+```
+</center>
+------------------------------------------------------------------------
+
+## Pasja 3: Informatyka
+
+<div style="font-size: 80%;">
+Informatyka daje mi narzędzia do rozwiązywania problemów. Pozwala przenieść analityczne myślenie (ćwiczone w grach) i dbałość o detale (z kuchni) na grunt zawodowy.
+
+Uwielbiam także czytać nowości ze świata technologicznego i dowiadywać się nowych zastosowań technologi w życiu codziennym.
+</div>
+
+:::: {.columns}
+
+::: {.column width="50%"}
+![](https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&q=80&w=800){height="350px" fig-align="center"}
+:::
+
+::: {.column width="50%"}
+![](https://media.vorwerk.com/is/image/vorwerk/int_master-en_thermomix_tm7-launch_Functionality_Photos_Lifestyle_0726_1x1:4x3?wid=600&hei=450&tmst=1744619406244){height="350px" fig-align="center"}
+:::
+
+::::
+
+
+
+------------------------------------------------------------------------
+
+## Informatyka: Jak to wygląda w praktyce?
+
+<div style="font-size: 80%;">
+Programowanie to nie tylko pisanie kodu. To proces rozwiązywania problemów, który często przypomina szukanie błędu w przepisie kulinarnym.
+</div>
+
+<center>
+```{r}
+#| echo: false
+
+library(ggplot2)
+
+# Dane
+czynnosc <- c("Pisanie nowego kodu", "Pisanie Kodu na \"czuja\"", 
+              "Googlowanie Rozwiązań", "Planowanie/Analiza")
+udzial <- c(20, 40, 30, 10)
+
+dane_czas <- data.frame(czynnosc, udzial)
+
+# Wykres kołowy 
+ggplot(dane_czas, aes(x = "", y = udzial, fill = czynnosc)) +
+  geom_col(color = "white") +
+  coord_polar(theta = "y") + # Zamiana słupka w koło
+  labs(title = "Mój typowy proces twórczy",
+       fill = "Czynność") +
+  theme_void() + # Usunięcie osi i tła
+  scale_fill_brewer(palette = "Set3") # Ładna paleta kolorów
+```
+</center>
+
+------------------------------------------------------------------------
+
+## Podsumowanie
+
+Moje pasje wzajemnie się uzupełniają:
+
+1.  **D&D** rozwija kreatywność.
+2.  **Gotowanie** uczy cierpliwości i precyzji.
+3.  **Informatyka** daje narzędzia do rozumienia świata.
+
+Dziękuję za uwagę!
