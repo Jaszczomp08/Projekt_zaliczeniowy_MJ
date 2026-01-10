@@ -16,7 +16,7 @@
 <script src="site_libs/header-attrs-2.30/header-attrs.js"></script>
 <script src="site_libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<link href="site_libs/bootstrap-3.3.5/css/cosmo.min.css" rel="stylesheet" />
+<link href="site_libs/bootstrap-3.3.5/css/sandstone.min.css" rel="stylesheet" />
 <script src="site_libs/bootstrap-3.3.5/js/bootstrap.min.js"></script>
 <script src="site_libs/bootstrap-3.3.5/shim/html5shiv.min.js"></script>
 <script src="site_libs/bootstrap-3.3.5/shim/respond.min.js"></script>
@@ -393,7 +393,7 @@ class="glyphicon glyphicon-ok text-success" aria-hidden="true"></span>
 <div class="tab-content">
 <div id="summary" class="tab-pane fade in active">
 <p>
-<strong>Last updated:</strong> 2026-01-09
+<strong>Last updated:</strong> 2026-01-10
 </p>
 <p>
 <strong>Checks:</strong> <span
@@ -524,13 +524,15 @@ project makes it easier to run your code on other machines.</p>
 <div class="panel panel-default">
 <div class="panel-heading">
 <p class="panel-title">
-<a data-toggle="collapse" data-parent="#workflowr-checks" href="#strongRepositoryversionstrong15e8c28">
+<a data-toggle="collapse" data-parent="#workflowr-checks" href="#strongRepositoryversionstrongahrefhttpsgithubcomJaszczomp08ProjektzaliczeniowyMJtreecc95e266562f50d425b630e1ef95d2bb09965e2ctargetblankcc95e26a">
 <span class="glyphicon glyphicon-ok text-success"
-aria-hidden="true"></span> <strong>Repository version:</strong> 15e8c28
+aria-hidden="true"></span> <strong>Repository version:</strong>
+<a href="https://github.com/Jaszczomp08/Projekt_zaliczeniowy_MJ/tree/cc95e266562f50d425b630e1ef95d2bb09965e2c" target="_blank">cc95e26</a>
 </a>
 </p>
 </div>
-<div id="strongRepositoryversionstrong15e8c28"
+<div
+id="strongRepositoryversionstrongahrefhttpsgithubcomJaszczomp08ProjektzaliczeniowyMJtreecc95e266562f50d425b630e1ef95d2bb09965e2ctargetblankcc95e26a"
 class="panel-collapse collapse">
 <div class="panel-body">
 <p>
@@ -539,7 +541,8 @@ and connecting the code version to the results is critical for
 reproducibility.
 </p>
 <p>
-The results in this page were generated with repository version 15e8c28.
+The results in this page were generated with repository version
+<a href="https://github.com/Jaszczomp08/Projekt_zaliczeniowy_MJ/tree/cc95e266562f50d425b630e1ef95d2bb09965e2c" target="_blank">cc95e26</a>.
 See the <em>Past versions</em> tab to see a history of the changes made
 to the R Markdown and HTML files.
 </p>
@@ -611,7 +614,41 @@ Message
 Rmd
 </td>
 <td>
-15e8c28
+<a href="https://github.com/Jaszczomp08/Projekt_zaliczeniowy_MJ/blob/cc95e266562f50d425b630e1ef95d2bb09965e2c/analysis/analiza.Rmd" target="_blank">cc95e26</a>
+</td>
+<td>
+Mateusz Jastrzębski
+</td>
+<td>
+2026-01-10
+</td>
+<td>
+Publikacja strony
+</td>
+</tr>
+<tr>
+<td>
+html
+</td>
+<td>
+<a href="https://rawcdn.githack.com/Jaszczomp08/Projekt_zaliczeniowy_MJ/55695e274b7ce32281ba848111fcb0c35e59abed/docs/analiza.html" target="_blank">55695e2</a>
+</td>
+<td>
+Mateusz Jastrzębski
+</td>
+<td>
+2026-01-09
+</td>
+<td>
+Build site.
+</td>
+</tr>
+<tr>
+<td>
+Rmd
+</td>
+<td>
+<a href="https://github.com/Jaszczomp08/Projekt_zaliczeniowy_MJ/blob/15e8c28d528e2752814a8e8931a7ced87f012044/analysis/analiza.Rmd" target="_blank">15e8c28</a>
 </td>
 <td>
 Mateusz Jastrzębski
@@ -630,109 +667,199 @@ Publikacja strony
 </div>
 </div>
 </div>
+<div id="analiza-danych-msleep" class="section level1">
+<h1>Analiza danych (msleep)</h1>
 <div id="opis-zbioru-danych" class="section level2">
 <h2>1. Opis zbioru danych</h2>
-<p>W tym projekcie analizuję zbiór danych
-<strong><code>mtcars</code></strong>, który jest wbudowany w środowisko
-R. Zbiór ten pochodzi z magazynu <em>Motor Trend</em> z 1974 roku.</p>
-<p><strong>Co przedstawiają dane?</strong> Dane zawierają informacje o
-zużyciu paliwa oraz 10 cechach technicznych dla 32 modeli samochodów.
-Kluczowe zmienne to: * <code>mpg</code> - spalanie (mile na galon), *
-<code>cyl</code> - liczba cylindrów, * <code>hp</code> - moc silnika
-(konie mechaniczne), * <code>wt</code> - waga samochodu.</p>
-</div>
-<div id="wczytanie-pakietów" class="section level2">
-<h2>2. Wczytanie pakietów</h2>
-<p>Na początku ładuję pakiet <code>tidyverse</code>, który zawiera
-narzędzia do analizy (<code>dplyr</code>) i wykresów
-(<code>ggplot2</code>).</p>
-<pre class="r"><code>library(tidyverse)</code></pre>
+<p>W tej sekcji analizuję zbiór danych <code>msleep</code> (Mammals
+Sleep), który jest dostępny w pakiecie <code>ggplot2</code>. Jest to
+zaktualizowana wersja zbioru danych z pracy V. M. Savage’a i G. B. Westa
+(2007).</p>
+<p>Zbiór zawiera <strong>83 obserwacje</strong> i <strong>11
+zmiennych</strong> opisujących sen i cechy fizyczne różnych gatunków
+ssaków. Najważniejsze zmienne to:</p>
+<ul>
+<li><p><code>name</code>: nazwa zwyczajowa zwierzęcia.</p></li>
+<li><p><code>vore</code>: rodzaj diety (mięsożerca, roślinożerca,
+wszystkożerca, owadożerca).</p></li>
+<li><p><code>sleep_total</code>: całkowita ilość snu w godzinach (na
+dobę).</p></li>
+<li><p><code>bodywt</code>: masa ciała (w kg).</p></li>
+<li><p><code>brainwt</code>: masa mózgu (w kg).</p></li>
+</ul>
 </div>
 <div id="przekształcenia-danych-dplyr" class="section level2">
-<h2>3. Przekształcenia danych (dplyr)</h2>
-<p>Poniżej wykorzystuję wymagane funkcje: <code>mutate</code>,
-<code>filter</code>, <code>group_by</code> oraz
-<code>summarise</code>.</p>
-<ol style="list-style-type: decimal">
-<li><strong>Mutate</strong>: Tworzę nową kolumnę z opisem skrzyni biegów
-(zamiast 0 i 1 wpisuję słowa).</li>
-<li><strong>Filter</strong>: Wybieram do analizy tylko samochody o wadze
-powyżej 2000 lbs (czyli <code>wt &gt; 2</code>).</li>
-<li><strong>Group_by i Summarise</strong>: Grupuję auta wg liczby
-cylindrów i liczę średnie spalanie.</li>
-</ol>
-<pre class="r"><code># Tworzenie nowej tabeli z przekształconymi danymi
-analiza_aut &lt;- mtcars %&gt;%
-  # Dodanie czytelnej nazwy skrzyni biegów (0 = auto, 1 = manual)
-  mutate(skrzynia = ifelse(am == 0, &quot;Automatyczna&quot;, &quot;Manualna&quot;)) %&gt;%
-  # Filtrowanie: bierzemy tylko auta cięższe niż 2000 lbs (wt &gt; 2)
-  filter(wt &gt; 2) %&gt;%
-  # Grupowanie według liczby cylindrów
-  group_by(cyl) %&gt;%
-  # Obliczenie średniej mocy i średniego spalania dla grup
-  summarise(
-    srednia_moc = mean(hp),
-    srednie_spalanie = mean(mpg),
-    liczba_aut = n()
-  )
+<h2>2. Przekształcenia danych (dplyr)</h2>
+<p>Poniżej przygotowuję dane do analizy. Wykonuję następujące kroki:</p>
+<p>1. <strong>Filtracja (<code>filter</code>)</strong>: Usuwam rekordy,
+gdzie brak jest informacji o diecie (<code>NA</code>).</p>
+<p>2. <strong>Tworzenie zmiennych (<code>mutate</code>)</strong>: Dodaję
+kolumnę ze stosunkiem masy mózgu do ciała.</p>
+<p>3. <strong>Grupowanie i podsumowanie (<code>group_by</code>,
+<code>summarise</code>)</strong>: Obliczam średni czas snu dla każdej
+grupy żywieniowej.</p>
+<pre class="r"><code>library(tidyverse)
+library(ggplot2)
 
-# Wyświetlenie tabeli wynikowej
-print(analiza_aut)</code></pre>
-<pre><code># A tibble: 3 × 4
-    cyl srednia_moc srednie_spalanie liczba_aut
-  &lt;dbl&gt;       &lt;dbl&gt;            &lt;dbl&gt;      &lt;int&gt;
-1     4        87.6             24.5          7
-2     6       122.              19.7          7
-3     8       209.              15.1         14</code></pre>
+# Przekształcenia danych
+analiza_snu &lt;- msleep %&gt;%
+  # 1. Pozbywamy się wierszy, gdzie nie określono diety (vore)
+  filter(!is.na(vore)) %&gt;%
+  # 2. Tworzymy nową kolumnę: stosunek masy mózgu do masy ciała
+  mutate(brain_body_ratio = brainwt / bodywt) %&gt;%
+  # 3. Grupujemy po rodzaju diety
+  group_by(vore) %&gt;%
+  # 4. Wyliczamy statystyki: średni sen, maksymalna waga i liczebność grupy
+  summarise(
+    sredni_sen = mean(sleep_total, na.rm = TRUE),
+    srednia_waga = mean(bodywt, na.rm = TRUE),
+    liczba_gatunkow = n()
+  ) %&gt;%
+  # Sortujemy wyniki malejąco wg czasu snu (dla czytelności tabeli)
+  arrange(desc(sredni_sen))
+
+# Wyświetlenie tabeli wyników
+knitr::kable(analiza_snu, caption = &quot;Średni czas snu w zależności od diety&quot;)</code></pre>
+<table>
+<caption>Średni czas snu w zależności od diety</caption>
+<thead>
+<tr class="header">
+<th align="left">vore</th>
+<th align="right">sredni_sen</th>
+<th align="right">srednia_waga</th>
+<th align="right">liczba_gatunkow</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">insecti</td>
+<td align="right">14.940000</td>
+<td align="right">12.92160</td>
+<td align="right">5</td>
+</tr>
+<tr class="even">
+<td align="left">omni</td>
+<td align="right">10.925000</td>
+<td align="right">12.71800</td>
+<td align="right">20</td>
+</tr>
+<tr class="odd">
+<td align="left">carni</td>
+<td align="right">10.378947</td>
+<td align="right">90.75111</td>
+<td align="right">19</td>
+</tr>
+<tr class="even">
+<td align="left">herbi</td>
+<td align="right">9.509375</td>
+<td align="right">366.87725</td>
+<td align="right">32</td>
+</tr>
+</tbody>
+</table>
 </div>
 <div id="wizualizacje-ggplot2" class="section level2">
-<h2>4. Wizualizacje (ggplot2)</h2>
-<p>Poniżej przedstawiam trzy wykresy obrazujące zależności w danych.</p>
-<div id="wykres-1-słupkowy-średnia-moc-silnika" class="section level3">
-<h3>Wykres 1: Słupkowy (Średnia moc silnika)</h3>
-<p>Sprawdzamy, jak liczba cylindrów wpływa na moc silnika.</p>
-<pre class="r"><code>ggplot(analiza_aut, aes(x = factor(cyl), y = srednia_moc)) +
-  geom_col(fill = &quot;steelblue&quot;) +
-  labs(title = &quot;Średnia moc silnika w zależności od liczby cylindrów&quot;,
-       x = &quot;Liczba cylindrów&quot;,
-       y = &quot;Średnia moc (KM)&quot;) +
-  theme_minimal()</code></pre>
+<h2>3. Wizualizacje (ggplot2)</h2>
+<div id="wykres-1-wykres-słupkowy" class="section level3">
+<h3>Wykres 1: Wykres słupkowy</h3>
+<p>Sprawdzamy, która grupa zwierząt (wg diety) śpi średnio
+najdłużej.</p>
+<pre class="r"><code>ggplot(analiza_snu, aes(x = reorder(vore, sredni_sen), y = sredni_sen, fill = vore)) +
+  geom_col() +
+  labs(title = &quot;Średnia długość snu ssaków wg diety&quot;,
+       subtitle = &quot;Owadożercy śpią najdłużej, roślinożercy najkrócej&quot;,
+       x = &quot;Rodzaj diety&quot;,
+       y = &quot;Średnia liczba godzin snu&quot;) +
+  theme_minimal() +
+  theme(legend.position = &quot;none&quot;) + # Ukrycie legendy (kolory są oczywiste)
+  coord_flip() # Obrócenie wykresu dla lepszej czytelności etykiet</code></pre>
 <p><img src="figure/analiza.Rmd/wykres_slupkowy-1.png" alt="" width="672" style="display: block; margin: auto;" /></p>
-<p><strong>Komentarz:</strong> Wykres jasno pokazuje, że samochody z 8
-cylindrami mają średnio najwyższą moc silnika (powyżej 200 KM), podczas
-gdy auta 4-cylindrowe są najsłabsze.</p>
-<hr />
+<p>
+<button type="button" class="btn btn-default btn-xs btn-workflowr btn-workflowr-fig" data-toggle="collapse" data-target="#fig-wykres_slupkowy-1">
+Past versions of wykres_slupkowy-1.png
+</button>
+</p>
+<div id="fig-wykres_slupkowy-1" class="collapse">
+<div class="table-responsive">
+<table class="table table-condensed table-hover">
+<thead>
+<tr>
+<th>
+Version
+</th>
+<th>
+Author
+</th>
+<th>
+Date
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+<a href="https://github.com/Jaszczomp08/Projekt_zaliczeniowy_MJ/blob/55695e274b7ce32281ba848111fcb0c35e59abed/docs/figure/analiza.Rmd/wykres_slupkowy-1.png" target="_blank">55695e2</a>
+</td>
+<td>
+Mateusz Jastrzębski
+</td>
+<td>
+2026-01-09
+</td>
+</tr>
+</tbody>
+</table>
 </div>
-<div id="wykres-2-histogram-rozkład-spalania" class="section level3">
-<h3>Wykres 2: Histogram (Rozkład spalania)</h3>
-<p>Sprawdzamy, jakie wartości spalania (<code>mpg</code>) występują
-najczęściej w całym zbiorze.</p>
-<pre class="r"><code>ggplot(mtcars, aes(x = mpg)) +
-  geom_histogram(binwidth = 2, fill = &quot;darkgreen&quot;, color = &quot;white&quot;) +
-  labs(title = &quot;Rozkład spalania (Mile na galon)&quot;,
-       x = &quot;Spalanie (mpg)&quot;,
-       y = &quot;Liczba samochodów&quot;) +
-  theme_minimal()</code></pre>
-<p><img src="figure/analiza.Rmd/wykres_histogram-1.png" alt="" width="672" style="display: block; margin: auto;" /></p>
-<p><strong>Komentarz:</strong> Najwięcej samochodów w tym zestawie ma
-spalanie w granicach 15-20 mil na galon. Auta bardzo oszczędne (powyżej
-30 mpg) są rzadkością.</p>
-<hr />
 </div>
-<div id="wykres-3-boxplot-waga-a-cylindry" class="section level3">
-<h3>Wykres 3: Boxplot (Waga a cylindry)</h3>
-<p>Analizujemy rozkład wagi samochodów w podziale na liczbę
-cylindrów.</p>
-<pre class="r"><code>ggplot(mtcars, aes(x = factor(cyl), y = wt, fill = factor(cyl))) +
-  geom_boxplot() +
-  labs(title = &quot;Rozkład wagi samochodów wg liczby cylindrów&quot;,
-       x = &quot;Liczba cylindrów&quot;,
-       y = &quot;Waga (1000 lbs)&quot;,
-       fill = &quot;Cylindry&quot;) +
-  theme_minimal()</code></pre>
-<p><img src="figure/analiza.Rmd/wykres_boxplot-1.png" alt="" width="672" style="display: block; margin: auto;" /></p>
-<p><strong>Komentarz:</strong> Samochody 8-cylindrowe są zdecydowanie
-najcięższe. Mediana wagi rośnie wraz z liczbą cylindrów.</p>
+</div>
+<div id="wykres-2-wykres-punktowy-z-linią-trendu"
+class="section level3">
+<h3>Wykres 2: Wykres punktowy z linią trendu</h3>
+<p>Analizujemy zależność między wagą ciała a długością snu. Czy wielkie
+zwierzęta śpią krócej? <em>Używamy skali logarytmicznej na osi X,
+ponieważ różnice w wadze (mysz vs słoń) są ogromne.</em></p>
+<pre class="r"><code>ggplot(msleep, aes(x = bodywt, y = sleep_total)) +
+  geom_point(aes(color = vore), size = 3, alpha = 0.7) + # Punkty reprezentujące zwierzęta
+  geom_smooth(method = &quot;lm&quot;, se = FALSE, color = &quot;darkred&quot;) + # Linia trendu (regresja liniowa)
+  scale_x_log10() + # Skala logarytmiczna dla wagi
+  labs(title = &quot;Zależność między wagą ciała a snem&quot;,
+       subtitle = &quot;Im cięższe zwierzę, tym zazwyczaj krócej śpi&quot;,
+       x = &quot;Waga ciała w kg (skala logarytmiczna)&quot;,
+       y = &quot;Całkowity sen (godziny)&quot;,
+       color = &quot;Dieta&quot;) +
+  theme_light()</code></pre>
+<p><img src="figure/analiza.Rmd/wykres_liniowy_trend-1.png" alt="" width="672" style="display: block; margin: auto;" /></p>
+</div>
+<div id="wykres-3-wykres-pudełkowy" class="section level3">
+<h3>Wykres 3: Wykres pudełkowy</h3>
+<p>Pokazuje rozkład czasu snu w poszczególnych grupach. Pozwala zobaczyć
+medianę oraz wartości odstające.</p>
+<pre class="r"><code># Używamy oryginalnego zbioru msleep, ale filtrujemy braki w diecie
+msleep %&gt;%
+  filter(!is.na(vore)) %&gt;%
+  ggplot(aes(x = vore, y = sleep_total, fill = vore)) +
+  geom_boxplot(alpha = 0.6) +
+  geom_jitter(width = 0.2, alpha = 0.4) + # Dodajemy punkty, by widzieć poszczególne obserwacje
+  labs(title = &quot;Rozkład czasu snu w grupach żywieniowych&quot;,
+       x = &quot;Dieta&quot;,
+       y = &quot;Czas snu (h)&quot;) +
+  theme_bw() +
+  theme(legend.position = &quot;none&quot;)</code></pre>
+<p><img src="figure/analiza.Rmd/wykres_pudelkowy-1.png" alt="" width="672" style="display: block; margin: auto;" /></p>
+</div>
+</div>
+<div id="wnioski-z-analizy" class="section level2">
+<h2>Wnioski z analizy</h2>
+<ol style="list-style-type: decimal">
+<li><strong>Dieta ma znaczenie:</strong> Owadożercy
+(<code>insecti</code>) śpią średnio najdłużej, podczas gdy roślinożercy
+(<code>herbi</code>) najkrócej. Może to wynikać z konieczności dłuższego
+żerowania przez roślinożerców w celu dostarczenia odpowiedniej ilości
+energii.</li>
+<li><strong>Rozmiar a sen:</strong> Istnieje widoczna ujemna korelacja –
+większe ssaki (np. słonie, konie) śpią znacznie krócej niż małe ssaki
+(np. gryzonie).</li>
+</ol>
 <br>
 <p>
 <button type="button" class="btn btn-default btn-workflowr btn-workflowr-sessioninfo" data-toggle="collapse" data-target="#workflowr-sessioninfo" style="display: block;">
@@ -766,20 +893,21 @@ other attached packages:
  [9] ggplot2_3.5.1   tidyverse_2.0.0 workflowr_1.7.2
 
 loaded via a namespace (and not attached):
- [1] sass_0.4.10       utf8_1.2.4        generics_0.1.3    stringi_1.8.4    
- [5] hms_1.1.3         digest_0.6.39     magrittr_2.0.3    timechange_0.3.0 
- [9] evaluate_1.0.5    grid_4.4.1        fastmap_1.2.0     rprojroot_2.1.1  
-[13] jsonlite_1.8.9    processx_3.8.6    whisker_0.4.1     ps_1.9.1         
-[17] promises_1.5.0    httr_1.4.7        fansi_1.0.6       scales_1.3.0     
-[21] jquerylib_0.1.4   cli_3.6.3         rlang_1.1.4       munsell_0.5.1    
-[25] withr_3.0.2       cachem_1.1.0      yaml_2.3.12       otel_0.2.0       
-[29] tools_4.4.1       tzdb_0.4.0        colorspace_2.1-1  httpuv_1.6.16    
-[33] vctrs_0.6.5       R6_2.5.1          lifecycle_1.0.4   git2r_0.36.2     
-[37] fs_1.6.6          pkgconfig_2.0.3   callr_3.7.6       pillar_1.9.0     
-[41] bslib_0.9.0       later_1.4.5       gtable_0.3.6      glue_1.8.0       
-[45] Rcpp_1.0.13-1     xfun_0.55         tidyselect_1.2.1  rstudioapi_0.17.1
-[49] knitr_1.51        farver_2.1.2      htmltools_0.5.9   labeling_0.4.3   
-[53] rmarkdown_2.30    compiler_4.4.1    getPass_0.2-4    </code></pre>
+ [1] sass_0.4.10       utf8_1.2.4        generics_0.1.3    lattice_0.22-6   
+ [5] stringi_1.8.4     hms_1.1.3         digest_0.6.39     magrittr_2.0.3   
+ [9] timechange_0.3.0  evaluate_1.0.5    grid_4.4.1        fastmap_1.2.0    
+[13] Matrix_1.7-0      rprojroot_2.1.1   jsonlite_1.8.9    processx_3.8.6   
+[17] whisker_0.4.1     ps_1.9.1          promises_1.5.0    mgcv_1.9-1       
+[21] httr_1.4.7        fansi_1.0.6       scales_1.3.0      jquerylib_0.1.4  
+[25] cli_3.6.3         rlang_1.1.4       splines_4.4.1     munsell_0.5.1    
+[29] withr_3.0.2       cachem_1.1.0      yaml_2.3.12       otel_0.2.0       
+[33] tools_4.4.1       tzdb_0.4.0        colorspace_2.1-1  httpuv_1.6.16    
+[37] vctrs_0.6.5       R6_2.5.1          lifecycle_1.0.4   git2r_0.36.2     
+[41] fs_1.6.6          pkgconfig_2.0.3   callr_3.7.6       pillar_1.9.0     
+[45] bslib_0.9.0       later_1.4.5       gtable_0.3.6      glue_1.8.0       
+[49] Rcpp_1.0.13-1     xfun_0.55         tidyselect_1.2.1  rstudioapi_0.17.1
+[53] knitr_1.51        farver_2.1.2      nlme_3.1-164      htmltools_0.5.9  
+[57] labeling_0.4.3    rmarkdown_2.30    compiler_4.4.1    getPass_0.2-4    </code></pre>
 </div>
 </div>
 </div>
