@@ -524,15 +524,15 @@ project makes it easier to run your code on other machines.</p>
 <div class="panel panel-default">
 <div class="panel-heading">
 <p class="panel-title">
-<a data-toggle="collapse" data-parent="#workflowr-checks" href="#strongRepositoryversionstrongahrefhttpsgithubcomJaszczomp08ProjektzaliczeniowyMJtree0a350ce63a6480c957c8c38b35ac8bb827662208targetblank0a350cea">
+<a data-toggle="collapse" data-parent="#workflowr-checks" href="#strongRepositoryversionstrongahrefhttpsgithubcomJaszczomp08ProjektzaliczeniowyMJtreeae93b4e807225fe67aa1c231149a34eb8c512d43targetblankae93b4ea">
 <span class="glyphicon glyphicon-ok text-success"
 aria-hidden="true"></span> <strong>Repository version:</strong>
-<a href="https://github.com/Jaszczomp08/Projekt_zaliczeniowy_MJ/tree/0a350ce63a6480c957c8c38b35ac8bb827662208" target="_blank">0a350ce</a>
+<a href="https://github.com/Jaszczomp08/Projekt_zaliczeniowy_MJ/tree/ae93b4e807225fe67aa1c231149a34eb8c512d43" target="_blank">ae93b4e</a>
 </a>
 </p>
 </div>
 <div
-id="strongRepositoryversionstrongahrefhttpsgithubcomJaszczomp08ProjektzaliczeniowyMJtree0a350ce63a6480c957c8c38b35ac8bb827662208targetblank0a350cea"
+id="strongRepositoryversionstrongahrefhttpsgithubcomJaszczomp08ProjektzaliczeniowyMJtreeae93b4e807225fe67aa1c231149a34eb8c512d43targetblankae93b4ea"
 class="panel-collapse collapse">
 <div class="panel-body">
 <p>
@@ -542,7 +542,7 @@ reproducibility.
 </p>
 <p>
 The results in this page were generated with repository version
-<a href="https://github.com/Jaszczomp08/Projekt_zaliczeniowy_MJ/tree/0a350ce63a6480c957c8c38b35ac8bb827662208" target="_blank">0a350ce</a>.
+<a href="https://github.com/Jaszczomp08/Projekt_zaliczeniowy_MJ/tree/ae93b4e807225fe67aa1c231149a34eb8c512d43" target="_blank">ae93b4e</a>.
 See the <em>Past versions</em> tab to see a history of the changes made
 to the R Markdown and HTML files.
 </p>
@@ -607,6 +607,40 @@ Message
 </tr>
 </thead>
 <tbody>
+<tr>
+<td>
+Rmd
+</td>
+<td>
+<a href="https://github.com/Jaszczomp08/Projekt_zaliczeniowy_MJ/blob/ae93b4e807225fe67aa1c231149a34eb8c512d43/analysis/analiza.Rmd" target="_blank">ae93b4e</a>
+</td>
+<td>
+Mateusz Jastrzębski
+</td>
+<td>
+2026-01-10
+</td>
+<td>
+Strona Internowa
+</td>
+</tr>
+<tr>
+<td>
+html
+</td>
+<td>
+<a href="https://rawcdn.githack.com/Jaszczomp08/Projekt_zaliczeniowy_MJ/58725d411d812d9260d492313bff2092ae291ac7/docs/analiza.html" target="_blank">58725d4</a>
+</td>
+<td>
+Mateusz Jastrzębski
+</td>
+<td>
+2026-01-10
+</td>
+<td>
+Build site.
+</td>
+</tr>
 <tr>
 <td>
 Rmd
@@ -703,10 +737,9 @@ Publikacja strony
 <h1>Analiza danych (msleep)</h1>
 <div id="opis-zbioru-danych" class="section level2">
 <h2>1. Opis zbioru danych</h2>
-<p>W tej sekcji analizuję zbiór danych <code>msleep</code> (Mammals
-Sleep), który jest dostępny w pakiecie <code>ggplot2</code>. Jest to
-zaktualizowana wersja zbioru danych z pracy V. M. Savage’a i G. B. Westa
-(2007).</p>
+<p>Analiza zbióru danych <code>msleep</code> (Mammals Sleep), który jest
+dostępny w pakiecie <code>ggplot2</code>. Jest to zaktualizowana wersja
+zbioru danych z pracy V. M. Savage’a i G. B. Westa (2007).</p>
 <p>Zbiór zawiera <strong>83 obserwacje</strong> i <strong>11
 zmiennych</strong> opisujących sen i cechy fizyczne różnych gatunków
 ssaków. Najważniejsze zmienne to:</p>
@@ -735,19 +768,19 @@ library(ggplot2)
 
 # Przekształcenia danych
 analiza_snu &lt;- msleep %&gt;%
-  # 1. Pozbywamy się wierszy, gdzie nie określono diety (vore)
+  # 1. Pozbywanie się wierszy, gdzie nie określono diety (vore)
   filter(!is.na(vore)) %&gt;%
-  # 2. Tworzymy nową kolumnę: stosunek masy mózgu do masy ciała
+  # 2. Tworzenie nowej kolumny: stosunek masy mózgu do masy ciała
   mutate(brain_body_ratio = brainwt / bodywt) %&gt;%
-  # 3. Grupujemy po rodzaju diety
+  # 3. Grupowanie po rodzaju diety
   group_by(vore) %&gt;%
-  # 4. Wyliczamy statystyki: średni sen, maksymalna waga i liczebność grupy
+  # 4. Wyliczanie statystyki: średni sen, maksymalna waga i liczebność grupy
   summarise(
     sredni_sen = mean(sleep_total, na.rm = TRUE),
     srednia_waga = mean(bodywt, na.rm = TRUE),
     liczba_gatunkow = n()
   ) %&gt;%
-  # Sortujemy wyniki malejąco wg czasu snu (dla czytelności tabeli)
+  # Sortowanie wyników malejąco wg czasu snu (dla czytelności tabeli)
   arrange(desc(sredni_sen))
 
 # Wyświetlenie tabeli wyników
@@ -803,8 +836,8 @@ najdłużej.</p>
        x = &quot;Rodzaj diety&quot;,
        y = &quot;Średnia liczba godzin snu&quot;) +
   theme_minimal() +
-  theme(legend.position = &quot;none&quot;) + # Ukrycie legendy (kolory są oczywiste)
-  coord_flip() # Obrócenie wykresu dla lepszej czytelności etykiet</code></pre>
+  theme(legend.position = &quot;none&quot;) + 
+  coord_flip()</code></pre>
 <p><img src="figure/analiza.Rmd/wykres_slupkowy-1.png" alt="" width="672" style="display: block; margin: auto;" /></p>
 <p>
 <button type="button" class="btn btn-default btn-xs btn-workflowr btn-workflowr-fig" data-toggle="collapse" data-target="#fig-wykres_slupkowy-1">
@@ -854,6 +887,13 @@ Mateusz Jastrzębski
 </table>
 </div>
 </div>
+<blockquote>
+<p>Analiza potwierdza, że dieta wyraźnie wpływa na długość snu. Liderami
+są owadożercy (insecti), którzy śpią średnio prawie 15 godzin na dobę,
+podczas gdy na drugim biegunie znajdują się roślinożercy (herbi) z
+wynikiem poniżej 10 godzin, co wynika z konieczności ciągłego
+żerowania.</p>
+</blockquote>
 </div>
 <div id="wykres-2-wykres-punktowy-z-linią-trendu"
 class="section level3">
@@ -862,9 +902,9 @@ class="section level3">
 zwierzęta śpią krócej? <em>Używamy skali logarytmicznej na osi X,
 ponieważ różnice w wadze (mysz vs słoń) są ogromne.</em></p>
 <pre class="r"><code>ggplot(msleep, aes(x = bodywt, y = sleep_total)) +
-  geom_point(aes(color = vore), size = 3, alpha = 0.7) + # Punkty reprezentujące zwierzęta
-  geom_smooth(method = &quot;lm&quot;, se = FALSE, color = &quot;darkred&quot;) + # Linia trendu (regresja liniowa)
-  scale_x_log10() + # Skala logarytmiczna dla wagi
+  geom_point(aes(color = vore), size = 3, alpha = 0.7) + 
+  geom_smooth(method = &quot;lm&quot;, se = FALSE, color = &quot;darkred&quot;) +
+  scale_x_log10() +
   labs(title = &quot;Zależność między wagą ciała a snem&quot;,
        subtitle = &quot;Im cięższe zwierzę, tym zazwyczaj krócej śpi&quot;,
        x = &quot;Waga ciała w kg (skala logarytmiczna)&quot;,
@@ -909,17 +949,22 @@ Mateusz Jastrzębski
 </table>
 </div>
 </div>
+<blockquote>
+<p>Wykres ukazuje silną korelację ujemną – im większa masa ciała
+zwierzęcia, tym mniej snu potrzebuje. Podczas gdy małe ssaki potrafią
+przesypiać większość dnia, największe gatunki wymagają zaledwie kilku
+godzin regeneracji, co wiąże się z ich metabolizmem.</p>
+</blockquote>
 </div>
 <div id="wykres-3-wykres-pudełkowy" class="section level3">
 <h3>Wykres 3: Wykres pudełkowy</h3>
 <p>Pokazuje rozkład czasu snu w poszczególnych grupach. Pozwala zobaczyć
 medianę oraz wartości odstające.</p>
-<pre class="r"><code># Używamy oryginalnego zbioru msleep, ale filtrujemy braki w diecie
-msleep %&gt;%
+<pre class="r"><code>msleep %&gt;%
   filter(!is.na(vore)) %&gt;%
   ggplot(aes(x = vore, y = sleep_total, fill = vore)) +
   geom_boxplot(alpha = 0.6) +
-  geom_jitter(width = 0.2, alpha = 0.4) + # Dodajemy punkty, by widzieć poszczególne obserwacje
+  geom_jitter(width = 0.2, alpha = 0.4) + 
   labs(title = &quot;Rozkład czasu snu w grupach żywieniowych&quot;,
        x = &quot;Dieta&quot;,
        y = &quot;Czas snu (h)&quot;) +
@@ -963,6 +1008,12 @@ Mateusz Jastrzębski
 </table>
 </div>
 </div>
+<blockquote>
+<p>Wykres pudełkowy ujawnia istotne różnice w stabilności wyników. Grupa
+wszystkożerców (omni) jest najbardziej przewidywalna i skupiona wokół 10
+godzin snu, natomiast u owadożerców (insecti) występuje największy
+rozrzut danych, mimo najwyższej średniej.</p>
+</blockquote>
 </div>
 </div>
 <div id="wnioski-z-analizy" class="section level2">
